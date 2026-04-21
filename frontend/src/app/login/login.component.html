@@ -1,0 +1,47 @@
+<div class="container mt-5">
+
+    <!-- Alert -->
+    <div *ngIf="!res" class="alert alert-danger text-center">
+        You are not authenticated, please login
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow p-4 mx-auto" style="max-width: 400px;">
+
+        <h3 class="text-center mb-4">Login</h3>
+
+        <form (ngSubmit)="doLogin()" [formGroup]="frm">
+
+            <!-- Username -->
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" placeholder="Enter username" formControlName="uname">
+
+                <div class="text-danger mt-1" *ngIf="frm.get('uname')?.invalid && frm.get('uname')?.touched">
+                    Username is mandatory
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="Enter password" formControlName="pwd">
+
+                <div class="text-danger mt-1" *ngIf="frm.get('pwd')?.invalid && frm.get('pwd')?.touched">
+                    Password is mandatory
+                </div>
+            </div>
+
+          
+            <div class="d-grid">
+                <button class="btn btn-primary">Login</button>
+            </div>
+            <p class="text-center mt-3">
+                Don't have an account?
+                <a routerLink="/signup" class="text-primary fw-bold">Signup</a>
+            </p>
+
+        </form>
+    </div>
+
+</div>

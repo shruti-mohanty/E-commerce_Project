@@ -1,0 +1,64 @@
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">My Cart</h2>
+
+  <div *ngIf="cartItems.length === 0" class="text-center">
+    <h5>Your cart is empty</h5>
+  </div>
+
+  <div *ngFor="let item of cartItems" class="card mb-3 shadow-sm">
+
+    <div class="row g-0 align-items-center">
+
+      <div class="col-md-2 text-center">
+        <img 
+          [src]="'assets/images/' + item.product.prodImage"
+          class="img-fluid p-2"
+          style="height: 100px; object-fit: contain;"
+        >
+      </div>
+
+      <div class="col-md-6">
+        <div class="card-body">
+          <h5>{{ item.product.prodName }}</h5>
+          <p class="text-muted">{{ item.product.prodDesc | titlecase }}</p>
+        </div>
+      </div>
+
+      <div class="col-md-2 text-center">
+        <p><strong>Qty:</strong> {{ item.qty }}</p>
+      </div>
+
+
+      <div class="col-md-2 text-center">
+        <p><strong>₹{{ item.product.price * item.qty }}</strong></p>
+      </div>
+
+
+    <div class="col-md-2 text-center">
+      <button 
+        class="btn btn-danger btn-sm"
+        (click)="removeItem(item.id)"
+      >
+        Remove
+      </button>
+    </div>
+
+    </div>
+
+  </div>
+
+  <!-- Total -->
+  <div class="text-end mt-4">
+    <h4>Total: {{ totalAmount | currency:'INR' }}</h4>
+  </div>
+  <div class="text-end mt-3">
+  <button 
+    class="btn btn-success"
+    (click)="placeOrder()"
+    [disabled]="cartItems.length === 0"
+  >
+    Place Order
+  </button>
+</div>
+
+</div>
